@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bolted Joint Calculator for Excel · Modus Lab</title>
+<meta name="description" content="Check preload, torque, fatigue, slip, surface pressure and thread stripping for M3 to M36 bolts in one Excel file. ₹499, one payment.">
+<link rel="canonical" href="https://moduslab.in/bolted-joint-calculator/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Modus Lab">
+<meta property="og:title" content="Bolted Joint Calculator for Excel">
+<meta property="og:description" content="Preload, torque, fatigue, slip, pressure and thread stripping for M3 to M36. ₹499, one payment.">
+<meta property="og:url" content="https://moduslab.in/bolted-joint-calculator/">
+<meta property="og:image" content="https://moduslab.in/bolted-joint-calculator/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=23">
+<script>try{var t=localStorage.getItem('ml-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+  .bjc { padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 112px); }
+  .bjc-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .bjc h1 { font-weight: 820; font-variation-settings: "wdth" 112; font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.75rem); line-height: 1.02; letter-spacing: -.03em; }
+  .bjc h2 { font-weight: 800; font-variation-settings: "wdth" 108; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
+  .bjc-lede { margin-top: 18px; font-size: 1.1875rem; color: var(--ink-2); max-width: 36em; }
+  .bjc figure { margin: 32px 0 0; }
+  .bjc figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .bjc figcaption { margin-top: 10px; font-size: .9375rem; color: var(--ink-2); }
+  .bjc-buy { border: 1.5px solid var(--ink); border-radius: 8px; padding: 24px; background: var(--bg); }
+  .bjc-price { font-weight: 820; font-variation-settings: "wdth" 112; font-size: 2.75rem; line-height: 1; letter-spacing: -.02em; }
+  .bjc-price + p { margin-top: 8px; color: var(--ink-2); }
+  .bjc-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .bjc-steps > li { counter-increment: s; position: relative; padding: 16px 0 16px 40px; border-top: 1px solid var(--line); }
+  .bjc-steps > li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 26px; height: 26px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: .875rem; font-weight: 700; }
+  .bjc-steps .btn { margin-top: 12px; width: 100%; }
+  .bjc-qr svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 14px 0 0; border: 1px solid var(--line); border-radius: 6px; }
+  .bjc-id { display: block; margin-top: 10px; font-size: .9375rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .bjc-pay { display: none; }
+  @media (hover: none) and (pointer: coarse) { .bjc-pay { display: inline-flex; } }
+  .bjc-draft { margin-top: 20px; padding: 14px 16px; background: var(--surface); border-radius: 6px; }
+  .bjc-small { margin-top: 4px; font-size: .9375rem; color: var(--ink-2); }
+  .bjc-sec { margin-top: clamp(48px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 16px clamp(32px, 5vw, 72px); border-top: 1.5px solid var(--ink); padding-top: 24px; }
+  .bjc-sec p + p, .bjc-sec table + p { margin-top: 14px; }
+  .bjc-sec p { max-width: 42em; }
+  .bjc table { width: 100%; border-collapse: collapse; }
+  .bjc th, .bjc td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+  .bjc th { font-weight: 700; } .bjc td { color: var(--ink-2); }
+  @media (max-width: 860px) { .bjc-top, .bjc-sec { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .bjc-buy { padding: 20px 16px; } .bjc-sec tbody th { width: 42%; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__row">
+    <a class="brand" href="/" aria-label="Modus Lab, home">
+      <svg class="brand__mark" viewBox="0 0 32 40" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="24" rx="2" class="brand__box"/>
+        <path d="M9 20V8.5l7 7.5 7-7.5V20" class="brand__m"/>
+        <path d="M16 26v5" class="brand__stem"/>
+        <path d="M10 38h12l-6-7z" class="brand__datum"/>
+      </svg>
+      <span class="brand__word">Modus Lab</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="/#products">What we make</a>
+      <a href="/#apps"><span class="navtag">A</span>Apps</a>
+      <a href="/#engineering"><span class="navtag">B</span>Engineering tools</a>
+      <a href="/explained/"><span class="navtag">C</span>Explained</a>
+      <a href="/#about">About</a>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--small" href="/#contact">Contact</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+        <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__label">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="bjc">
+  <div class="wrap">
+    <div class="bjc-top">
+      <div>
+        <h1>Check a bolted joint in Excel</h1>
+        <p class="bjc-lede">Enter the bolt, the clamped parts and the loads. The calculator gives you the tightening torque, five safety checks, and the smallest size from M3 to M36 that passes all of them.</p>
+        <figure>
+          <img src="/bolted-joint-calculator/calculator.png" width="2480" height="1290" alt="The Calculator sheet with inputs on the left and results on the right. The example reads: M12 class 10.9, PASS.">
+          <figcaption>The Calculator sheet with its example joint. You change the yellow cells.</figcaption>
+        </figure>
+      </div>
+      <aside class="bjc-buy" aria-label="Buy">
+        <p class="bjc-price">₹499</p>
+        <p>One payment. One Excel file, yours to keep.</p>
+        <ol class="bjc-steps">
+          <li><strong>Email us to order.</strong> Tell us your name and country.
+            <a class="btn btn--amber" href="mailto:support@moduslab.in?subject=Bolted%20Joint%20Calculator%20order&amp;body=I%20would%20like%20to%20buy%20the%20Bolted%20Joint%20Calculator.%0A%0AMy%20name%3A%20%0AMy%20country%3A%20">Order by email</a>
+            <span class="bjc-id">Or write to <b>support@moduslab.in</b></span></li>
+          <li><strong>Pay.</strong> We reply with how to pay. In India, that is by UPI.</li>
+          <li><strong>Get the file by email.</strong> We send the calculator within 24 hours of your payment.</li>
+        </ol>
+        <p class="bjc-small">Not right for you? Email within 7 days for a full refund.</p>
+      </aside>
+    </div>
+
+    <section class="bjc-sec">
+      <h2>What it checks</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Torque and preload</th><td>The highest safe torque for your friction and property class, and the lowest preload you may get after tightening scatter.</td></tr>
+          <tr><th scope="row">Bolt yield</th><td>Bolt stress in use, including the share of the axial load the bolt actually feels.</td></tr>
+          <tr><th scope="row">Fatigue</th><td>Stress amplitude against the limit for rolled threads.</td></tr>
+          <tr><th scope="row">Slip and separation</th><td>Clamp load left after settling and load, against what the joint needs.</td></tr>
+          <tr><th scope="row">Pressure under the head</th><td>Against the allowed pressure for your material.</td></tr>
+          <tr><th scope="row">Thread stripping</th><td>A simplified check for the nut or tapped hole.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bjc-sec">
+      <h2>How it was tested</h2>
+      <div>
+        <p>Torque and preload were compared with 378 values in a table published by Würth, calculated to VDI 2230. 375 agree within 2%. Of the other three, one looks like a misprint in the table and two are for M4 bolts. A comparison is included in the file.</p>
+        <p>The other results were checked against a second program written separately from a university's published formulas.</p>
+      </div>
+    </section>
+
+    <section class="bjc-sec">
+      <h2>What it does not cover</h2>
+      <div>
+        <p>Off-centre loads and bending, bolt groups, temperature, washers, gaskets, fine threads and stainless bolts.</p>
+        <p>It follows the general approach of VDI 2230 Part 1 in simplified form. It is not the standard and is not certified or endorsed by VDI. It is a design aid: a qualified engineer must check the result before use.</p>
+      </div>
+    </section>
+
+    <section class="bjc-sec">
+      <h2>Before you buy</h2>
+      <div>
+        <p>You need Microsoft Excel on a computer. There are no macros, and you can see every formula.</p>
+        <p>Your purchase covers one person, for any number of personal and work projects. Questions? Write to <a href="mailto:support@moduslab.in">support@moduslab.in</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>© <span data-year>2026</span> Modus Lab · Pune, India</p>
+    <ul class="footer__links">
+      <li><a href="https://www.youtube.com/@Modus_Lab">YouTube · @Modus_Lab</a></li>
+      <li><a href="/medistock/privacy-policy.html">MediStock privacy policy</a></li>
+      <li><a href="/familymeds/privacy-policy.html">FamilyMeds privacy policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=18" defer></script>
+</body>
+</html>
