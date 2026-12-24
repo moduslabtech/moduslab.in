@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bolt Torque Calculator, M3 to M36 (free) · Modus Lab</title>
+<meta name="description" content="Free metric bolt torque calculator. Get the maximum tightening torque and preload for M3 to M36 bolts, class 8.8, 10.9 and 12.9, in Nm and ft-lb.">
+<link rel="canonical" href="https://moduslab.in/bolt-torque-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Modus Lab">
+<meta property="og:title" content="Free bolt torque calculator, M3 to M36">
+<meta property="og:description" content="Free metric bolt torque calculator. Get the maximum tightening torque and preload for M3 to M36 bolts, class 8.8, 10.9 and 12.9, in Nm and ft-lb.">
+<meta property="og:url" content="https://moduslab.in/bolt-torque-calculator/">
+<meta property="og:image" content="https://moduslab.in/bolt-torque-calculator/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=23">
+<script>try{var t=localStorage.getItem('ml-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bolt torque calculator", "url": "https://moduslab.in/bolt-torque-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "Modus Lab", "url": "https://moduslab.in/"}}</script>
+<style>
+  .bjc { padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 112px); }
+  .bjc-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .bjc h1 { font-weight: 820; font-variation-settings: "wdth" 112; font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.75rem); line-height: 1.02; letter-spacing: -.03em; }
+  .bjc h2 { font-weight: 800; font-variation-settings: "wdth" 108; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
+  .bjc-lede { margin-top: 18px; font-size: 1.1875rem; color: var(--ink-2); max-width: 36em; }
+  .bjc figure { margin: 32px 0 0; }
+  .bjc figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .bjc figcaption { margin-top: 10px; font-size: .9375rem; color: var(--ink-2); }
+  .bjc-buy { border: 1.5px solid var(--ink); border-radius: 8px; padding: 24px; background: var(--bg); }
+  .bjc-price { font-weight: 820; font-variation-settings: "wdth" 112; font-size: 2.75rem; line-height: 1; letter-spacing: -.02em; }
+  .bjc-price + p { margin-top: 8px; color: var(--ink-2); }
+  .bjc-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .bjc-steps > li { counter-increment: s; position: relative; padding: 16px 0 16px 40px; border-top: 1px solid var(--line); }
+  .bjc-steps > li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 26px; height: 26px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: .875rem; font-weight: 700; }
+  .bjc-steps .btn { margin-top: 12px; width: 100%; }
+  .bjc-qr svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 14px 0 0; border: 1px solid var(--line); border-radius: 6px; }
+  .bjc-id { display: block; margin-top: 10px; font-size: .9375rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .bjc-pay { display: none; }
+  @media (hover: none) and (pointer: coarse) { .bjc-pay { display: inline-flex; } }
+  .bjc-draft { margin-top: 20px; padding: 14px 16px; background: var(--surface); border-radius: 6px; }
+  .bjc-abroad { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .bjc-small { margin-top: 4px; font-size: .9375rem; color: var(--ink-2); }
+  .bjc-sec { margin-top: clamp(48px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 16px clamp(32px, 5vw, 72px); border-top: 1.5px solid var(--ink); padding-top: 24px; }
+  .bjc-sec p + p, .bjc-sec table + p { margin-top: 14px; }
+  .bjc-sec p { max-width: 42em; }
+  .bjc table { width: 100%; border-collapse: collapse; }
+  .bjc th, .bjc td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+  .bjc th { font-weight: 700; } .bjc td { color: var(--ink-2); }
+  @media (max-width: 860px) { .bjc-top, .bjc-sec { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .bjc-buy { padding: 20px 16px; } .bjc-sec tbody th { width: 42%; } }
+
+  .btc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-top: 32px; max-width: 620px; }
+  .btc-form label { display: block; font-weight: 650; font-size: .9375rem; }
+  .btc-form select, .btc-form input { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line-strong); border-radius: 6px; }
+  .btc-form :is(select, input):focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+  .btc-form input[aria-invalid="true"] { border-color: var(--ss); }
+  .btc-hint { display: block; margin-top: 4px; font-size: .875rem; font-weight: 400; color: var(--ink-2); }
+  .btc-out dt { color: var(--ink-2); } .btc-out dd { margin: 4px 0 20px; font-weight: 820; font-variation-settings: "wdth" 112; font-size: 2.5rem; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .btc-alt { display: block; margin-top: 8px; font-weight: 500; font-variation-settings: "wdth" 100; font-size: 1.0625rem; letter-spacing: 0; color: var(--ink-2); }
+  .btc-out dl { margin: 0; } .btc-out .btn { width: 100%; margin-top: 14px; }
+  .btc-next { border-top: 1px solid var(--line); padding-top: 18px; }
+  .btc-scroll { overflow-x: auto; }
+  .btc-scroll table { min-width: 640px; font-variant-numeric: tabular-nums; }
+  .btc-scroll :is(th, td) { padding: 9px 14px 9px 0; }
+  .bjc .btc-scroll + p { margin-top: 18px; }
+  .btc-f { font-weight: 650; }
+  @media (max-width: 480px) { .btc-form { grid-template-columns: 1fr; } .bjc-sec .btc-scroll tbody th { width: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__row">
+    <a class="brand" href="/" aria-label="Modus Lab, home">
+      <svg class="brand__mark" viewBox="0 0 32 40" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="24" rx="2" class="brand__box"/>
+        <path d="M9 20V8.5l7 7.5 7-7.5V20" class="brand__m"/>
+        <path d="M16 26v5" class="brand__stem"/>
+        <path d="M10 38h12l-6-7z" class="brand__datum"/>
+      </svg>
+      <span class="brand__word">Modus Lab</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="/#products">What we make</a>
+      <a href="/#apps"><span class="navtag">A</span>Apps</a>
+      <a href="/#engineering"><span class="navtag">B</span>Engineering tools</a>
+      <a href="/explained/"><span class="navtag">C</span>Explained</a>
+      <a href="/#about">About</a>
+    </nav>
+    <div class="masthead__actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--small" href="/#contact">Contact</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+        <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__label">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="bjc">
+  <div class="wrap">
+    <div class="bjc-top">
+      <div>
+        <h1>Bolt torque calculator</h1>
+        <p class="bjc-lede">Get the highest tightening torque and the preload for metric coarse bolts, M3 to M36, at your own friction values. Results in Nm and ft-lb. Free, with no sign-up.</p>
+        <form class="btc-form" id="btc" onsubmit="return false">
+          <label>Thread size<select id="size"><option value="0">M3 × 0.5</option><option value="1">M4 × 0.7</option><option value="2">M5 × 0.8</option><option value="3">M6 × 1</option><option value="4">M8 × 1.25</option><option value="5">M10 × 1.5</option><option value="6" selected>M12 × 1.75</option><option value="7">M14 × 2</option><option value="8">M16 × 2</option><option value="9">M20 × 2.5</option><option value="10">M24 × 3</option><option value="11">M30 × 3.5</option><option value="12">M36 × 4</option></select></label>
+          <label>Property class<select id="cls"><option value="0">8.8</option><option value="1" selected>10.9</option><option value="2">12.9</option></select></label>
+          <label>Head type<select id="head"><option value="0">Hex head</option><option value="1">Socket head cap</option></select></label>
+          <label>Yield used in tightening (%)<input id="nu" type="number" inputmode="decimal" value="90" min="10" max="100" step="1"><span class="btc-hint">90 is the common choice</span></label>
+          <label>Friction in thread<input id="mug" type="number" inputmode="decimal" value="0.12" min="0.04" max="0.4" step="0.01"><span class="btc-hint">Typical 0.10 to 0.16</span></label>
+          <label>Friction under head<input id="muk" type="number" inputmode="decimal" value="0.12" min="0.04" max="0.4" step="0.01"><span class="btc-hint">Typical 0.10 to 0.16</span></label>
+        </form>
+      </div>
+      <aside class="bjc-buy btc-out" aria-label="Result">
+        <dl aria-live="polite">
+          <dt>Maximum torque</dt><dd><span id="o-t">123 Nm</span><span class="btc-alt" id="o-t2">90.6 ft-lb</span></dd>
+          <dt>Preload at that torque</dt><dd><span id="o-f">63.3 kN</span><span class="btc-alt" id="o-f2">14,234 lbf</span></dd>
+        </dl>
+        <p class="bjc-small" id="msg" role="status"></p>
+        <div class="btc-next">
+          <p><strong>Is the bolt big enough for your load?</strong> Torque alone does not tell you. The Excel calculator also checks yield, fatigue, slip, surface pressure and thread stripping, and finds the smallest size that passes.</p>
+          <a class="btn btn--amber" href="/bolted-joint-calculator/">See the Excel calculator, ₹499</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="bjc-sec">
+      <h2>Bolt torque chart</h2>
+      <div>
+        <div class="btc-scroll" tabindex="0" role="region" aria-label="Bolt torque chart">
+        <table>
+          <thead><tr><th scope="col" rowspan="2">Size</th><th scope="col" rowspan="2">Pitch (mm)</th><th scope="colgroup" colspan="2">Class 8.8</th><th scope="colgroup" colspan="2">Class 10.9</th><th scope="colgroup" colspan="2">Class 12.9</th></tr>
+          <tr><th scope="col">Nm</th><th scope="col">kN</th><th scope="col">Nm</th><th scope="col">kN</th><th scope="col">Nm</th><th scope="col">kN</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">M3</th><td>0.5</td><td>1.29</td><td>2.55</td><td>1.89</td><td>3.74</td><td>2.21</td><td>4.38</td></tr>
+          <tr><th scope="row">M4</th><td>0.7</td><td>2.96</td><td>4.42</td><td>4.35</td><td>6.49</td><td>5.09</td><td>7.60</td></tr>
+          <tr><th scope="row">M5</th><td>0.8</td><td>5.84</td><td>7.20</td><td>8.58</td><td>10.6</td><td>10.0</td><td>12.4</td></tr>
+          <tr><th scope="row">M6</th><td>1</td><td>10.1</td><td>10.2</td><td>14.9</td><td>15.0</td><td>17.4</td><td>17.5</td></tr>
+          <tr><th scope="row">M8</th><td>1.25</td><td>24.6</td><td>18.6</td><td>36.1</td><td>27.4</td><td>42.2</td><td>32.0</td></tr>
+          <tr><th scope="row">M10</th><td>1.5</td><td>48.5</td><td>29.6</td><td>71.2</td><td>43.5</td><td>83.3</td><td>50.9</td></tr>
+          <tr><th scope="row">M12</th><td>1.75</td><td>83.6</td><td>43.1</td><td>123</td><td>63.3</td><td>144</td><td>74.1</td></tr>
+          <tr><th scope="row">M14</th><td>2</td><td>134</td><td>59.1</td><td>196</td><td>86.9</td><td>230</td><td>102</td></tr>
+          <tr><th scope="row">M16</th><td>2</td><td>206</td><td>81.0</td><td>302</td><td>119</td><td>354</td><td>139</td></tr>
+          <tr><th scope="row">M20</th><td>2.5</td><td>416</td><td>130</td><td>592</td><td>186</td><td>693</td><td>217</td></tr>
+          <tr><th scope="row">M24</th><td>3</td><td>715</td><td>188</td><td>1018</td><td>268</td><td>1191</td><td>313</td></tr>
+          <tr><th scope="row">M30</th><td>3.5</td><td>1428</td><td>300</td><td>2034</td><td>427</td><td>2381</td><td>500</td></tr>
+          <tr><th scope="row">M36</th><td>4</td><td>2483</td><td>438</td><td>3537</td><td>624</td><td>4139</td><td>730</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Maximum torque and preload for hex head bolts with coarse threads, friction 0.12 in the thread and under the head, at 90% of yield.</p>
+      </div>
+    </section>
+
+    <section class="bjc-sec">
+      <h2>How it is calculated</h2>
+      <div>
+        <p class="btc-f">T = F × (0.16 P + 0.58 d₂ μ<sub>G</sub> + D<sub>Km</sub> μ<sub>K</sub> / 2)</p>
+        <p>T is the torque, F the preload, P the pitch, d₂ the pitch diameter and D<sub>Km</sub> the mean diameter of the contact ring under the head. μ<sub>G</sub> and μ<sub>K</sub> are the friction values in the thread and under the head.</p>
+        <p>F is the highest preload that keeps the combined tension and twist in the bolt at your chosen share of yield. This is the approach used in VDI 2230 Part 1. The page is not certified or endorsed by VDI.</p>
+        <p>With default hole sizes and friction from 0.08 to 0.24, 375 of 378 torque and preload values matched a table published by Würth within 2%.</p>
+      </div>
+    </section>
+
+    <section class="bjc-sec">
+      <h2>Before you use a value</h2>
+      <div>
+        <p>Friction decides the result. For an M12 class 10.9 bolt, going from 0.10 to 0.16 raises the maximum torque from 108 to 149 Nm. If the real friction is lower than you entered, the same torque can overload the bolt. Use the figure for your finish and lubricant.</p>
+        <p>These are upper limits for steel bolts, not recommendations for your joint. They do not cover fine threads, stainless bolts, soft parts or gaskets. A qualified engineer must check the value before use.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var T = [[3, 0.5, 4.57, 5.07, 3.4], [4, 0.7, 5.88, 6.53, 4.5], [5, 0.8, 6.88, 8.03, 5.5], [6, 1.0, 8.88, 9.38, 6.6], [8, 1.25, 11.63, 12.33, 9.0], [10, 1.5, 14.63, 15.33, 11.0], [12, 1.75, 16.63, 17.23, 13.5], [14, 2.0, 19.64, 20.17, 15.5], [16, 2.0, 22.49, 23.17, 17.5], [20, 2.5, 28.19, 28.87, 22.0], [24, 3.0, 33.61, 34.81, 26.0], [30, 3.5, 42.75, 43.61, 33.0], [36, 4.0, 51.11, 52.54, 39.0]], C = [[640, 660], [940, 940], [1100, 1100]];
+  function calc(t, c, mug, muk, nu, head) {
+    var d = t[0], p = t[1], dw = t[2 + head], dh = t[4], d2 = d - 0.649519 * p, d3 = d - 1.226869 * p, ds = (d2 + d3) / 2;
+    var arm = d2 / 2 * (p / (Math.PI * d2) + 1.155 * mug);
+    var f = Math.PI / 4 * ds * ds * nu * (d <= 16 ? c[0] : c[1]) / Math.sqrt(1 + 3 * Math.pow(3 * arm / ds, 2));
+    return [f * (0.16 * p + 0.58 * d2 * mug + (dw + dh) / 4 * muk) / 1000, f / 1000];
+  }
+  window.boltTorque = function (i, j, mug, muk, nu, head) { return calc(T[i], C[j], mug, muk, nu, head); };
+  var $ = function (id) { return document.getElementById(id); };
+  function show(x) { return x < 10 ? x.toFixed(2) : x < 100 ? x.toFixed(1) : x.toFixed(0); }
+  function run() {
+    var ok = true;
+    var v = ['mug', 'muk', 'nu'].map(function (id) {
+      var e = $(id), n = parseFloat(e.value), good = isFinite(n) && n >= +e.min && n <= +e.max;
+      e.setAttribute('aria-invalid', good ? 'false' : 'true'); ok = ok && good; return n;
+    });
+    $('msg').textContent = ok ? '' : 'Enter friction from 0.04 to 0.4 and yield from 10 to 100%.';
+    var r = ok ? calc(T[+$('size').value], C[+$('cls').value], v[0], v[1], v[2] / 100, +$('head').value) : null;
+    $('o-t').textContent = r ? show(r[0]) + ' Nm' : '–';
+    $('o-f').textContent = r ? show(r[1]) + ' kN' : '–';
+    $('o-t2').textContent = r ? show(r[0] * 0.737562) + ' ft-lb' : '';
+    $('o-f2').textContent = r ? Math.round(r[1] * 224.809).toLocaleString('en-US') + ' lbf' : '';
+  }
+  $('btc').addEventListener('input', run);
+  run();
+})();
+</script>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>© <span data-year>2026</span> Modus Lab · Pune, India</p>
+    <ul class="footer__links">
+      <li><a href="https://www.youtube.com/@Modus_Lab">YouTube · @Modus_Lab</a></li>
+      <li><a href="/medistock/privacy-policy.html">MediStock privacy policy</a></li>
+      <li><a href="/familymeds/privacy-policy.html">FamilyMeds privacy policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=18" defer></script>
+</body>
+</html>
