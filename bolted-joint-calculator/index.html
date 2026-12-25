@@ -50,6 +50,29 @@
   .bjc th { font-weight: 700; } .bjc td { color: var(--ink-2); }
   @media (max-width: 860px) { .bjc-top, .bjc-sec { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 480px) { .bjc-buy { padding: 20px 16px; } .bjc-sec tbody th { width: 42%; } }
+
+  .try { margin-top: 32px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--bg); scroll-margin-top: 84px; }
+  .try-head { padding: 18px 20px 14px; } .try-head p { margin-top: 4px; color: var(--ink-2); }
+  .bjc .try h2 { font-size: 1.375rem; }
+  .try-verdict { position: sticky; top: 68px; z-index: 2; margin: 0; padding: 12px 20px; font-weight: 800; font-size: 1.1875rem; font-variation-settings: "wdth" 108; background: #f6d5cf; color: #8a1f11; }
+  .try-verdict[data-ok="1"] { background: #d8ebd3; color: #1f5423; }
+  .try-body { padding: 8px 20px 20px; }
+  .bjc .try table { font-variant-numeric: tabular-nums; } .bjc .try :is(th, td) { padding: 8px 10px 8px 0; }
+  .bjc .try tbody th { font-weight: 500; width: auto; } .bjc .try :is(th, td):not(:first-child) { text-align: right; padding: 8px 0 8px 12px; }
+  .bjc .try td.is-low { color: #a02414; font-weight: 700; } :root[data-theme="dark"] .bjc .try td.is-low { color: #ff9c8c; }
+  .try-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 12px 0 0; }
+  .try-nums div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .try-nums dt { color: var(--ink-2); } .try-nums dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .try details { margin-top: 18px; } .try summary { cursor: pointer; font-weight: 750; padding: 8px 0; min-height: 44px; }
+  .try-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 210px) 34px; gap: 10px; align-items: center; padding: 3px 0; }
+  .try-row small { display: block; color: var(--ink-2); font-size: .8125rem; line-height: 1.3; } .try-row > span:last-child { color: var(--ink-2); font-size: .875rem; }
+  .try-row :is(input, select) { width: 100%; min-height: 44px; padding: 0 10px; font: inherit; font-size: 1rem; text-align: right; color: #0000d0; background: #fff6cc; border: 1px solid #b9ad84; border-radius: 3px; color-scheme: light; }
+  .try-row select { text-align-last: right; text-overflow: ellipsis; } .try-row :is(input, select):focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+  .try-row input[aria-invalid="true"] { border: 2px solid #a02414; }
+  .try-row select:disabled { opacity: 1; color: #555; background: #eee; }
+  .try-foot { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); } .try-foot p { flex: 1 1 260px; }
+  .try-reset { font: inherit; font-weight: 650; background: none; border: 0; padding: 10px 0; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  @media (max-width: 560px) { .try-nums { grid-template-columns: 1fr; } .try-row { grid-template-columns: minmax(0, 1fr) 132px 30px; gap: 8px; } .try-head, .try-verdict, .try-body { padding-inline: 16px; } }
 </style>
 </head>
 <body>
@@ -92,12 +115,20 @@
       <div>
         <h1>Check a bolted joint in Excel</h1>
         <p class="bjc-lede">Enter the bolt, the clamped parts and the loads. The calculator gives you the tightening torque, five safety checks, and the smallest size from M3 to M36 that passes all of them.</p>
-        <figure>
-          <img src="/bolted-joint-calculator/calculator.png" width="2480" height="1290" alt="The Calculator sheet with inputs on the left and results on the right. The example reads: M12 class 10.9, PASS.">
-          <figcaption>The Calculator sheet with its example joint. You change the yellow cells.</figcaption>
-        </figure>
+        <section class="try" id="try" aria-labelledby="try-title">
+          <div class="try-head"><h2 id="try-title">Try it here, free</h2><p>Change any yellow cell. The results update as you type.</p></div>
+          <p class="try-verdict" id="try-verdict" role="status">M12</p>
+          <div class="try-body">
+            <table><thead><tr><th scope="col">Check</th><th scope="col">Safety factor</th><th scope="col">Required</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Bolt yield</th><td id="try-s1">–</td><td id="try-ry">–</td><td id="try-s1k">–</td></tr><tr><th scope="row">Bolt fatigue</th><td id="try-s2">–</td><td id="try-rf">–</td><td id="try-s2k">–</td></tr><tr><th scope="row">Slip and separation</th><td id="try-s3">–</td><td id="try-rs">–</td><td id="try-s3k">–</td></tr><tr><th scope="row">Pressure under head</th><td id="try-s4">–</td><td id="try-rp">–</td><td id="try-s4k">–</td></tr><tr><th scope="row">Thread stripping</th><td id="try-s5">–</td><td id="try-rt">–</td><td id="try-s5k">–</td></tr></tbody></table>
+            <dl class="try-nums"><div><dt>Maximum torque</dt><dd id="try-mat">–</dd></div><div><dt>Preload used</dt><dd id="try-fm">–</dd></div><div><dt>Lowest preload after scatter</dt><dd id="try-fmin">–</dd></div><div><dt>Clamp load left in service</dt><dd id="try-fkr">–</dd></div><div><dt>Clamp load needed</dt><dd id="try-fkq">–</dd></div><div><dt>Bolt stress in use</dt><dd id="try-sig">–</dd></div></dl>
+            <form id="try-form" autocomplete="off"><details open><summary>Bolt</summary><label class="try-row"><span>Thread size<small>The trial has M12 only</small></span><select aria-label="Thread size" disabled><option>M12</option></select><span></span></label><label class="try-row"><span>Property class<small>ISO 898-1</small></span><select name="cls"><option>8.8</option><option selected>10.9</option><option>12.9</option></select><span></span></label><label class="try-row"><span>Head type<small>Sets the bearing diameter</small></span><select name="head"><option selected>Hex head</option><option>Socket head cap</option></select><span></span></label><label class="try-row"><span>Joint type</span><select name="joint"><option selected>Through bolt with nut</option><option>Screw into tapped hole</option></select><span></span></label><label class="try-row"><span>Plain shank length<small>Unthreaded length inside the grip; 0 if fully threaded</small></span><input name="shank" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="20"><span>mm</span></label></details><details open><summary>Tightening</summary><label class="try-row"><span>Friction in thread<small>Typical 0.10 to 0.16. Check your finish and lubricant</small></span><input name="mug" type="number" inputmode="decimal" step="any" min="0.001" max="1" value="0.12"><span></span></label><label class="try-row"><span>Friction under head<small>Typical 0.10 to 0.16</small></span><input name="muk" type="number" inputmode="decimal" step="any" min="0.001" max="1" value="0.12"><span></span></label><label class="try-row"><span>Yield used in tightening<small>0.9 is the common choice</small></span><input name="nu" type="number" inputmode="decimal" step="any" min="0.001" max="1" value="0.9"><span></span></label><label class="try-row"><span>Tightening method<small>Sets the preload scatter</small></span><select name="tool"><option>Yield or angle controlled</option><option>Torque wrench, friction tested</option><option selected>Torque wrench, friction estimated</option><option>Impact wrench, no checks</option></select><span></span></label><label class="try-row"><span>Your torque (optional)<small>Leave blank to use the maximum</small></span><input name="torque" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value=""><span>Nm</span></label></details><details><summary>Clamped parts</summary><label class="try-row"><span>Grip length<small>Total thickness clamped</small></span><input name="lk" type="number" inputmode="decimal" step="any" min="0.001" max="1000000000" value="40"><span>mm</span></label><label class="try-row"><span>Outside diameter of parts<small>Width of material around the bolt</small></span><input name="da" type="number" inputmode="decimal" step="any" min="0.001" max="1000000000" value="45"><span>mm</span></label><label class="try-row"><span>Elastic modulus of parts<small>Steel 205000, aluminium 70000, cast iron 110000</small></span><input name="ep" type="number" inputmode="decimal" step="any" min="0.001" max="1000000000" value="205000"><span>MPa</span></label><label class="try-row"><span>Allowed surface pressure<small>EXAMPLE: heat-treated steel. Mild steel is far lower</small></span><input name="pg" type="number" inputmode="decimal" step="any" min="0.001" max="1000000000" value="900"><span>MPa</span></label><label class="try-row"><span>Interfaces between parts<small>Number of contact faces, not counting head and nut</small></span><input name="faces" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1"><span></span></label><label class="try-row"><span>Thread engagement / d<small>0.8 for a standard nut</small></span><input name="eng" type="number" inputmode="decimal" step="any" min="0.001" max="1000000000" value="0.8"><span></span></label><label class="try-row"><span>Tensile strength, nut or tapped part<small>EXAMPLE: class 10 nut. Use your material&#x27;s minimum</small></span><input name="rmn" type="number" inputmode="decimal" step="any" min="0.001" max="1000000000" value="1000"><span>MPa</span></label></details><details open><summary>Loads on one bolt</summary><label class="try-row"><span>Axial load, maximum<small>Pulling the joint apart</small></span><input name="fmax" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="12000"><span>N</span></label><label class="try-row"><span>Axial load, minimum<small>Equal to the maximum if the load is steady</small></span><input name="fmin" type="number" inputmode="decimal" step="any" min="-1000000000" max="1000000000" value="0"><span>N</span></label><label class="try-row"><span>Sideways load<small>Carried by friction between the parts</small></span><input name="fq" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1500"><span>N</span></label><label class="try-row"><span>Friction between parts<small>Dry steel is often 0.10 to 0.20</small></span><input name="mut" type="number" inputmode="decimal" step="any" min="0.001" max="1" value="0.15"><span></span></label><label class="try-row"><span>Clamp load needed (sealing)<small>0 if there is no gasket or seal</small></span><input name="fseal" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="0"><span>N</span></label><label class="try-row"><span>Load introduction factor<small>1.0 is conservative for bolt stress</small></span><input name="n" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="0.5"><span></span></label></details><details><summary>Required safety factors</summary><label class="try-row"><span>Yield<small>Your choice</small></span><input name="ry" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1.0"><span></span></label><label class="try-row"><span>Fatigue<small>Your choice</small></span><input name="rf" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1.2"><span></span></label><label class="try-row"><span>Slip and separation<small>Use 1.8 if the sideways load reverses</small></span><input name="rs" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1.2"><span></span></label><label class="try-row"><span>Surface pressure<small>Your choice</small></span><input name="rp" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1.0"><span></span></label><label class="try-row"><span>Thread stripping<small>Your choice</small></span><input name="rt" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="1.25"><span></span></label></details></form>
+            <div class="try-foot"><p><strong>This trial is for M12 bolts.</strong> The Excel file does this for all 13 sizes from M3 to M36 at once, and finds the smallest that passes.</p>
+              <a class="btn btn--amber" href="#buy">Get the full file, ₹499</a>
+              <button class="try-reset" id="try-reset" type="button">Reset the example</button></div>
+          </div>
+        </section>
       </div>
-      <aside class="bjc-buy" aria-label="Buy">
+      <aside class="bjc-buy" id="buy" aria-label="Buy" style="scroll-margin-top: 84px">
         <p class="bjc-price">₹499</p>
         <p>One payment. One Excel file, yours to keep.</p>
         <ol class="bjc-steps">
@@ -112,6 +143,14 @@
         <p class="bjc-small">Not right for you? Email within 7 days for a full refund.</p><p class="bjc-abroad"><strong>Outside India?</strong> UPI may not work for you. <a href="mailto:support@moduslab.in?subject=Bolted%20Joint%20Calculator%20order&amp;body=I%20would%20like%20to%20buy%20the%20Bolted%20Joint%20Calculator.%0A%0AMy%20name%3A%20%0AMy%20country%3A%20">Email us to order</a> and we will reply about other ways to pay.</p>
       </aside>
     </div>
+
+    <section class="bjc-sec">
+      <h2>What the Excel file looks like</h2>
+      <figure style="margin: 0">
+          <img src="/bolted-joint-calculator/calculator.png" width="2480" height="1290" loading="lazy" alt="The Calculator sheet with inputs on the left and results on the right. The example reads: M12 class 10.9, PASS.">
+          <figcaption>A picture of the Calculator sheet. The file also has a sheet comparing all 13 sizes, a torque table, the checks and the method.</figcaption>
+      </figure>
+    </section>
 
     <section class="bjc-sec">
       <h2>What it checks</h2>
@@ -153,6 +192,62 @@
     </section>
   </div>
 </main>
+
+<script>
+(function () {
+  var T = [12, 1.75, 16.63, 17.23, 13.5], RP = {"8.8": [640, 660], "10.9": [940, 940], "12.9": [1100, 1100]}, SC = {"Yield or angle controlled": 1.3, "Torque wrench, friction tested": 1.5, "Torque wrench, friction estimated": 1.8, "Impact wrench, no checks": 3.0}, HK = {"Hex head": 0.5, "Socket head cap": 0.4};
+  var LN = Math.log, PI = Math.PI, sq = Math.sqrt;
+  function joint(i) {
+    var d = T[0], P = T[1], hex = i.head === 'Hex head', dw = hex ? T[2] : T[3], dh = T[4], w = i.joint.indexOf('Through') === 0 ? 1 : 2, ES = 205000;
+    var d2 = d - 0.649519 * P, d3 = d - 1.226869 * P, ds = (d2 + d3) / 2, As = PI / 4 * ds * ds, AN = PI / 4 * d * d, A3 = PI / 4 * d3 * d3, rp = RP[i.cls][d <= 16 ? 0 : 1];
+    var arm = d2 / 2 * (P / (PI * d2) + 1.155 * i.mug), fmt = As * i.nu * rp / sq(1 + 3 * Math.pow(3 * arm / ds, 2));
+    var k = 0.16 * P + 0.58 * d2 * i.mug + (dw + dh) / 4 * i.muk, fm = i.torque > 0 ? i.torque * 1000 / k : fmt, fmin = fm / SC[i.tool];
+    var ls = Math.min(i.shank, i.lk);
+    var dS = ((HK[i.head] * d + ls) / AN + (i.lk - ls + 0.5 * d) / A3 + (w === 1 ? 0.4 * d / AN : 0)) / ES + (w === 2 ? 0.33 * d / (i.ep * AN) : 0);
+    var y = Math.min(10, Math.max(1, i.da / dw));
+    var tan = w === 1 ? 0.362 + 0.032 * LN(i.lk / dw / 2) + 0.153 * LN(y) : 0.348 + 0.013 * LN(i.lk / dw) + 0.193 * LN(y), dg = dw + w * i.lk * tan, dP;
+    function g(x) { return LN((dw + dh) * (x - dh) / ((dw - dh) * (x + dh))); }
+    if (i.da >= dg) dP = 2 * g(dg) / (w * i.ep * PI * dh * tan);
+    else { var da = Math.max(i.da, dw); dP = (2 / (w * dh * tan) * g(da) + 4 / (da * da - dh * dh) * (i.lk - (da - dw) / (w * tan))) / (i.ep * PI); }
+    var phi = i.n * dP / (dS + dP), FA = Math.max(0, i.fmax), fsa = phi * FA;
+    var fz = (3 + 2.5 * (3 - w) + 1.5 * i.faces + (i.fq > 0 ? 0.5 * (3 - w) + 0.5 * i.faces : 0)) / 1000 / (dS + dP);
+    var fkr = fmin - fz - (1 - phi) * FA, fkq = Math.max(i.fq / (Math.max(1, i.faces) * i.mut), i.fseal);
+    var sig = sq(Math.pow((fm + fsa) / As, 2) + 3 * Math.pow(0.5 * fm * arm * 16 / (PI * Math.pow(ds, 3)), 2)), sa = phi * Math.abs(i.fmax - i.fmin) / 2 / A3;
+    var strip = 0.6 * Math.max(0, i.eng * d - 0.8 * P) / P * PI * d * (P / 2 + (d - d2) * 0.57735) * i.rmn * 0.9;
+    var r = { mat: fmt * k / 1000, fm: fm, fmin: fmin, dS: dS, dP: dP, phi: phi, fkr: fkr, fkq: fkq, sig: sig, sa: sa, s1: rp / sig,
+      s2: sa <= 0 ? 99 : Math.min(99, 0.85 * (150 / d + 45) / sa), s3: fkr <= 0 ? 0 : fkq <= 0 ? 99 : Math.min(99, fkr / fkq),
+      s4: i.pg / ((fm + fsa) / (PI / 4 * (dw * dw - dh * dh))), s5: strip / (fm + fsa) };
+    r.ok = i.da < dw ? 'Parts too narrow' : fm > fmt * 1.0001 ? 'Torque too high' :
+      r.s1 >= i.ry && r.s2 >= i.rf && r.s3 >= i.rs && r.s4 >= i.rp && r.s5 >= i.rt ? 'PASS' : 'FAIL';
+    return r;
+  }
+  window.tryJoint = joint;
+  var form = document.getElementById('try-form'), $ = function (id) { return document.getElementById(id); };
+  var fmt0 = function (x) { return Math.round(x).toLocaleString('en-IN'); };
+  function run() {
+    var i = {}, bad = 0;
+    form.querySelectorAll('[name]').forEach(function (e) {
+      if (e.tagName === 'SELECT') { i[e.name] = e.value; return; }
+      var blank = e.value.trim() === '' && !e.validity.badInput, v = blank ? 0 : parseFloat(e.value);
+      var ok = blank ? e.name === 'torque' : isFinite(v) && v >= +e.min && (!e.max || v <= +e.max);
+      e.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) { bad++; var box = e.closest('details'); if (box) box.open = true; } i[e.name] = v;
+    });
+    var r = bad ? null : joint(i), v = $('try-verdict');
+    v.textContent = r ? 'M12 class ' + i.cls + ': ' + r.ok : 'Check the cells outlined in red';
+    v.dataset.ok = r && r.ok === 'PASS' ? '1' : '0';
+    [["s1", "ry"], ["s2", "rf"], ["s3", "rs"], ["s4", "rp"], ["s5", "rt"]].forEach(function (c) {
+      var s = $('try-' + c[0]), q = $('try-' + c[1]), st = $('try-' + c[0] + 'k'), low = r && !(r[c[0]] >= i[c[1]]);
+      s.textContent = r ? (r[c[0]] >= 99 ? 'over 99' : r[c[0]].toFixed(2)) : '–'; q.textContent = r ? i[c[1]].toFixed(2) : '–';
+      st.textContent = r ? (low ? 'Too low' : 'OK') : '–'; st.className = low ? 'is-low' : '';
+    });
+    ['fm', 'fmin', 'fkr', 'fkq'].forEach(function (k) { $('try-' + k).textContent = r ? fmt0(r[k]) + ' N' : '–'; });
+    $('try-mat').textContent = r ? r.mat.toFixed(1) + ' Nm' : '–'; $('try-sig').textContent = r ? fmt0(r.sig) + ' MPa' : '–';
+  }
+  form.addEventListener('input', run); form.addEventListener('submit', function (e) { e.preventDefault(); });
+  $('try-reset').addEventListener('click', function () { form.reset(); run(); });
+  run();
+})();
+</script>
 
 <footer class="footer">
   <div class="wrap footer__row">
