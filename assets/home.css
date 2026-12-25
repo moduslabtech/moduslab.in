@@ -17,6 +17,10 @@ html { scroll-behavior: auto; }
 .has-3d .poster { opacity: 0; }
 :root[data-theme="dark"] .poster img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .poster img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; } }
+.clips { position: absolute; right: 7%; top: 50%; width: min(46vw, 84vh); aspect-ratio: 1; transform: translateY(-50%); }
+.clips video { position: absolute; inset: 0; width: 100%; height: 100%; } .has-clips .poster { opacity: 0; }
+/* Blur behind the header is costly to draw without a graphics chip */
+.no-3d :is(header, header *) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } .no-3d body > header { background-color: var(--bg); }
 .track { pointer-events: none; }
 .track :is(a, button, input, details) { pointer-events: auto; }
 .act { padding-inline: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); }
@@ -59,12 +63,17 @@ html { scroll-behavior: auto; }
 .pins [data-pin="thick"] { margin: -.8em 0 0 0; translate: calc(-100% - 12px) 0; }
 .pins [data-pin="width"] { margin-top: 8px; translate: -50% 0; }
 .pins [data-pin="length"], .pins [data-pin="nut"] { margin: -.8em 0 0 12px; }
+.pins.has-pick span:not(.is-pick, .pin--pull) { color: color-mix(in oklab, var(--ink) 60%, var(--bg)); }
+.pins .is-pick { background: var(--amber); color: var(--on-amber); padding: .3em .6em; border-radius: 4px; font-size: 1.125rem; margin-top: -1.1em; z-index: 1; }
+.pins .is-pick[data-pin="width"] { margin-top: 4px; } .pins .is-pick[data-pin="thick"] { translate: max(calc(-100% - 12px), -16vw) 0; }
 .pins .pin--pull { translate: -50% -100%; color: var(--lab-ink); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 
 .rail { position: absolute; right: clamp(16px, 2vw, 40px); top: 50%; translate: 0 -50%; display: grid; }
 .rail a { --c: var(--ink); position: relative; display: block; padding: 11px 22px 11px 8px; text-align: right; text-decoration: none; font-size: .9375rem; font-weight: 650; font-variation-settings: "wdth" 80; color: var(--ink-2); border-right: 1.5px solid var(--line-strong); transition: color .3s; }
 .rail a::after { content: ""; position: absolute; right: -6px; top: 50%; width: 11px; height: 1.5px; background: var(--line-strong); rotate: -45deg; transition: width .35s var(--ease-out), height .35s, background-color .3s; }
 .rail a.is-lit { color: var(--ink); }
+.rail a:hover { color: var(--ink); } .on-lab ~ * .rail a:hover { color: var(--lab-ink); }
+.rail a.is-pick { font-weight: 850; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .rail a.is-lit::after { background: var(--amber); height: 4px; width: 15px; right: -8px; }
 .on-lab ~ * .rail a, .stage.is-lab .rail a { color: var(--lab-ink-2); border-color: #59616a; }
 .on-lab ~ * .rail a.is-lit { color: var(--lab-ink); }
@@ -165,6 +174,7 @@ html { scroll-behavior: auto; }
   .jump { order: 3; margin-top: 4px; gap: 0 16px; font-size: .9375rem; background: var(--bg); } .jump span { display: none; }
   .act--hero .copy .back { order: 1; margin: 12px 0 0; font-size: .9375rem; padding: 8px 12px; } .guess { order: 2; } .copy:has(.back:not([hidden])) .guess { display: none; }
   .poster { width: min(92vw, 46vh); right: 50%; transform: translate(50%, -42%); }
+  .pins .pin--pull { display: none; }
   .rail { left: 0; right: 0; padding-inline: var(--gutter); background: var(--bg); top: 69px; translate: none; grid-template-columns: repeat(5, auto); justify-content: space-between; border-bottom: 1.5px solid var(--line-strong); }
   .rail a { border: 0; padding: 6px 0 8px; font-size: .8125rem; text-align: left; } .rail a::after, .rail a.is-lit::after { left: 0; right: 0; top: auto; bottom: -1.5px; width: auto; height: 3px; rotate: none; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out); background: var(--amber); } .rail a.is-lit::after { transform: none; }
   .on-lab ~ * .rail { border-color: #59616a; background: var(--lab); }

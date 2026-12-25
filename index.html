@@ -26,7 +26,7 @@
 
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=nav1">
-<link rel="stylesheet" href="/assets/home.css?v=4">
+<link rel="stylesheet" href="/assets/home.css?v=5">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('ml-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -109,10 +109,10 @@
       <picture class="poster" aria-hidden="true"><img src="/assets/img/joint-poster.webp" width="1200" height="1200" alt="" fetchpriority="high"></picture>
       <canvas aria-hidden="true"></canvas>
       <div class="pins" aria-hidden="true">
-        <span data-pin="thick">20 mm</span><span data-pin="width">60 mm</span><span data-pin="length">M12 × 55</span><span data-pin="nut">M12 nut</span><span data-pin="pull" class="pin--pull"></span>
+        <span data-pin="thick" data-say="Height: 20 mm">20 mm</span><span data-pin="width" data-say="Width: 60 mm">60 mm</span><span data-pin="length" data-say="Length: 55 mm">M12 × 55</span><span data-pin="nut">M12 nut</span><span data-pin="pull" class="pin--pull"></span>
       </div>
       <nav class="rail" aria-label="The five dimensions">
-        <a href="#sizes">Length</a><a href="#sizes">Width</a><a href="#sizes">Height</a><a href="#load">Load</a><a href="#variation">Variation</a>
+        <a href="#sizes" data-dim="length">Length</a><a href="#sizes" data-dim="width">Width</a><a href="#sizes" data-dim="thick">Height</a><a href="#load">Load</a><a href="#variation">Variation</a>
       </nav>
       <form class="dock" aria-label="Controls for the joint" data-step="tighten" onsubmit="return false" inert>
         <p class="dock__state" data-state role="status">Loose</p>
@@ -300,7 +300,7 @@
   </div>
 </footer>
 <script src="/assets/main.js?v=20" defer></script>
-<script type="module" src="/assets/home.js?v=4"></script>
+<script type="module" src="/assets/home.js?v=5"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xlsx"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
