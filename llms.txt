@@ -8,7 +8,7 @@
 - [FamilyMeds](https://moduslab.in/#familymeds): Android app for families managing medicines at home: full-screen dose alarms that ring like a call even offline, missed-dose alerts to other family members, stock countdown and reorder reminders. Languages: English, Hindi, Tamil, Telugu, Kannada, Marathi. Free, supported by non-personalised banner ads (never on alarms or alerts). Status: in development.
 - [StackSense](https://moduslab.in/#stacksense): web app for tolerance stack-up analysis: axial, radial and angular stacks, worst-case and RSS results, Monte Carlo simulation, GD&T callouts as tolerance inputs, contribution-to-variance ranking and PDF reports for design reviews. For mechanical, design and quality engineers. Status: in development, waitlist open.
 - [Bolt torque calculator](https://moduslab.in/bolt-torque-calculator/): free web page. Maximum tightening torque and preload for metric coarse bolts M3 to M36, class 8.8, 10.9 and 12.9, in Nm and ft-lb, at the user's own friction values. No sign-up.
-- [Bolted Joint Calculator](https://moduslab.in/bolted-joint-calculator/): Excel file, ₹499. Checks torque and preload, yield, fatigue, slip, surface pressure and thread stripping for one bolt, and finds the smallest size that passes. Simplified from the VDI 2230 Part 1 approach; not certified.
+- [Bolted Joint Calculator](https://moduslab.in/bolted-joint-calculator/): Excel file, ₹499. Checks torque and preload, yield, fatigue, slip, surface pressure and thread stripping for M3 to M36 coarse threads and 10 fine threads, and finds the smallest size that passes. Also shares a load across a bolt group of up to 12 bolts, and prints a one-page report. Simplified from the VDI 2230 Part 1 approach; not certified.
 
 ## Explained (YouTube)
 
