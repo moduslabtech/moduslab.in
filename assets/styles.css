@@ -1319,3 +1319,15 @@ html[data-intro="skip"] .intro { opacity: 0; transition: opacity .3s ease; }
 .vpanel__play::before { content: ""; border-block: 6px solid transparent; border-left: 10px solid currentColor; }
 .vpanel__play::after { content: "7:56"; }
 @media (max-width: 900px) { .vpanel--c { grid-template-columns: 1fr; } }
+
+/* nav1 */
+/* Every link in the header is always visible: no hidden menu on phones. Jumps are instant. */
+html { scroll-behavior: auto; }
+.nav a[data-here]::after, .nav a[aria-current]::after { transform: scaleX(1); } .nav a[data-here], .nav a[aria-current] { color: var(--ink); }
+.nav .nav__contact { display: none; }
+@media (max-width: 899px) {
+  .masthead .nav { display: flex; gap: 4px; margin-left: auto; } .masthead__row { gap: 8px; } .masthead__actions { margin-left: 0; }
+  .masthead .nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; } .masthead .nav a::after { left: 8px; right: 8px; bottom: 6px; }
+  .masthead .nav .nav__contact { display: inline-flex; }
+}
+@media (max-width: 599px) { .masthead .brand__word, .masthead .nav__about { display: none !important; } }

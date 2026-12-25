@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=23">
-<link rel="stylesheet" href="/assets/home.css?v=2">
+<link rel="stylesheet" href="/assets/styles.css?v=nav1">
+<link rel="stylesheet" href="/assets/home.css?v=3">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('ml-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -91,7 +91,8 @@
     <nav class="nav" id="site-nav" aria-label="Primary">
       <a href="/#tools">Tools</a>
       <a href="/explained/">Explained</a>
-      <a href="/#about">About</a>
+      <a class="nav__about" href="/#about">About</a>
+      <a class="nav__contact" href="/#contact">Contact</a>
     </nav>
     <div class="masthead__actions">
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
@@ -99,9 +100,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       <a class="btn btn--small" href="/#contact">Contact</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
-        <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__label">Menu</span>
-      </button>
     </div>
   </div>
 </header>
@@ -131,10 +129,11 @@
         <div class="copy">
           <h1 id="h-hero">Drawings show three dimensions. Parts live in five.</h1>
           <p class="lead"><span class="lead__long">Modus Lab makes calculators and explainers for mechanical engineers. Start with one bolted joint.</span><span class="lead__short">Calculators and explainers for mechanical engineers.</span></p>
+          <nav class="jump" aria-label="Go straight to a tool"><span>Tools:</span> <a href="/stacksense/">Tolerance stack-up</a> <a href="/bolted-joint-calculator/">Bolted joint</a> <a href="/bolt-torque-calculator/">Bolt torque</a></nav>
           <fieldset class="guess">
             <legend>One M12 bolt, tightened to 45 Nm. How much can you hang from it before the plates part?</legend>
-            <div class="guess__opts"><button type="button" data-guess="half a tonne" aria-pressed="false">Half a tonne</button><button type="button" data-guess="one tonne" aria-pressed="false">One tonne</button><button type="button" data-guess="over two tonnes" aria-pressed="false">Over two tonnes</button></div>
-            <p class="guess__note"><span data-noted role="status">Take a guess, then test it.</span> <a href="#tools">Or go straight to the tools</a></p>
+            <div class="guess__opts"><button type="button" data-guess="half a tonne" aria-pressed="false">Half a tonne</button><button type="button" data-guess="one tonne" aria-pressed="false">One tonne</button><button type="button" data-guess="over two tonnes" aria-pressed="false">Over two</button></div>
+            <p class="guess__note" data-noted role="status">Take a guess, then scroll to test it.</p>
           </fieldset>
           <p class="back" data-back hidden><span></span><a href="#variation">Go to it</a></p>
         </div>
@@ -147,16 +146,10 @@
         </div>
       </section>
 
-      <section class="act act--lab act--load" aria-labelledby="h-load"><span class="mark" id="load"></span>
+      <section class="act act--lab act--load" aria-labelledby="h-load"><span class="mark" id="load"></span><span class="mark mark--pull" id="pull"></span>
         <div class="copy">
           <h2 id="h-load">The fourth dimension is load.</h2>
-          <p>Tighten the nut and the bolt stretches like a very stiff spring. The plates get squeezed between the head and the nut. That squeeze, shown in amber, is what holds the joint.</p>
-        </div>
-      </section>
-
-      <section class="act act--lab act--pull" id="pull" aria-labelledby="h-pull">
-        <div class="copy">
-          <h2 id="h-pull">Now pull it apart.</h2>
+          <p>Tightening stretches the bolt and squeezes the plates. That squeeze, in amber, holds the joint. Now pull it apart.</p>
           <p data-story-pull>You pull with 20.0 kN and the bolt feels only 1.7 kN more. The rest just relaxes the squeeze. When the squeeze runs out, the plates part.</p>
           <p class="answer" data-answer>At 45 Nm, this one opens at 2.3 tonnes.</p>
         </div>
@@ -165,7 +158,7 @@
       <section class="act act--lab act--thousand" aria-labelledby="h-var"><span class="mark" id="variation"></span>
         <div class="copy">
           <h2 id="h-var">The fifth is variation.</h2>
-          <p>That was one joint. On the line, friction and the wrench are a little different every time. Here are 1,000 built to the same drawing, under your pull.</p>
+          <p>Friction and the wrench are a little different every time. Here are 1,000 joints to the same drawing, under your pull.</p>
           <dl class="tally"><div class="t-good"><dt>hold</dt><dd data-good>600</dd></div><div class="t-open"><dt>opened</dt><dd data-open>400</dd></div><div class="t-yield"><dt>overstretched</dt><dd data-yield>0</dd></div></dl>
           <p class="task" data-task role="status">Can you find a torque where all 1,000 hold?</p>
         </div>
@@ -295,6 +288,9 @@
   <div class="wrap footer__row">
     <p>© <span data-year>2026</span> Modus Lab · Pune, India</p>
     <ul class="footer__links">
+      <li><a href="/stacksense/">StackSense</a></li>
+      <li><a href="/bolted-joint-calculator/">Bolted Joint Calculator</a></li>
+      <li><a href="/bolt-torque-calculator/">Bolt torque calculator</a></li>
       <li><a href="/apps/">Health apps</a></li>
       <li><a href="/medistock/privacy-policy.html">MediStock privacy policy</a></li>
       <li><a href="/medistock/delete-account.html">Delete a MediStock account</a></li>
@@ -303,7 +299,8 @@
     </ul>
   </div>
 </footer>
-<script src="/assets/main.js?v=19" defer></script>
-<script type="module" src="/assets/home.js?v=2"></script>
+<script src="/assets/main.js?v=20" defer></script>
+<script type="module" src="/assets/home.js?v=3"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xlsx"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

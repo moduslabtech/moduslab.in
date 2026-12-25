@@ -261,7 +261,7 @@
     var open = document.querySelector('[data-film-open]');
     if (open) open.addEventListener('click', function (e) {
       e.preventDefault();
-      film.closest('figure').scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'center' });
+      film.closest('figure').scrollIntoView({ behavior: 'auto', block: 'center' });
       setTimeout(start, motionOK ? 450 : 0);
     });
   }
@@ -292,7 +292,7 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         load(parseInt(a.getAttribute('data-yt-start'), 10) || 0);
-        player.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'center' });
+        player.scrollIntoView({ behavior: 'auto', block: 'center' });
       });
     });
   }
