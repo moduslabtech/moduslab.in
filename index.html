@@ -26,7 +26,7 @@
 
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=23">
-<link rel="stylesheet" href="/assets/home.css?v=1">
+<link rel="stylesheet" href="/assets/home.css?v=2">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('ml-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -130,7 +130,7 @@
       <section class="act act--hero" aria-labelledby="h-hero">
         <div class="copy">
           <h1 id="h-hero">Drawings show three dimensions. Parts live in five.</h1>
-          <p class="lead">Modus Lab makes calculators and explainers for mechanical engineers. Start with one bolted joint.</p>
+          <p class="lead"><span class="lead__long">Modus Lab makes calculators and explainers for mechanical engineers. Start with one bolted joint.</span><span class="lead__short">Calculators and explainers for mechanical engineers.</span></p>
           <fieldset class="guess">
             <legend>One M12 bolt, tightened to 45 Nm. How much can you hang from it before the plates part?</legend>
             <div class="guess__opts"><button type="button" data-guess="half a tonne" aria-pressed="false">Half a tonne</button><button type="button" data-guess="one tonne" aria-pressed="false">One tonne</button><button type="button" data-guess="over two tonnes" aria-pressed="false">Over two tonnes</button></div>
@@ -304,6 +304,6 @@
   </div>
 </footer>
 <script src="/assets/main.js?v=19" defer></script>
-<script type="module" src="/assets/home.js?v=1"></script>
+<script type="module" src="/assets/home.js?v=2"></script>
 </body>
 </html>
