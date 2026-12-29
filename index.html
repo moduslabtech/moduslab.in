@@ -26,7 +26,7 @@
 
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=nav1">
-<link rel="stylesheet" href="/assets/home.css?v=7">
+<link rel="stylesheet" href="/assets/home.css?v=8">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('ml-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -277,26 +277,25 @@
     </div>
   </section>
 
-  <section class="counts" aria-labelledby="h-counts" data-counts hidden>
-    <div class="wrap sheet__grid">
-      <div>
-        <h2 id="h-counts">How did everyone else guess?</h2>
-        <p>One M12 bolt, tightened to 45 Nm. The plates part at 2.3 tonnes, so &ldquo;over two&rdquo; is right.</p>
-        <dl class="votes">
-          <div data-bar="guess-half"><dt>Half a tonne</dt><dd data-n="guess-half">0</dd></div>
-          <div data-bar="guess-one"><dt>One tonne</dt><dd data-n="guess-one">0</dd></div>
-          <div class="is-right" data-bar="guess-over"><dt>Over two</dt><dd data-n="guess-over">0</dd></div>
-        </dl>
-        <p class="fine" data-none hidden>No guesses yet. <a class="textlink" href="#top">Make the first one</a></p>
-      </div>
-      <div class="tblock">
+  <section class="counts" aria-labelledby="h-counts" data-counts>
+    <div class="wrap">
+      <h2 id="h-counts">Modus Lab in numbers</h2>
+      <dl class="nums">
+        <div><dt>views of our short engineering videos on Instagram, YouTube and Facebook, by 29 December 2026</dt><dd>31,000+</dd></div>
+        <div><dt>results from the bolted joint trial compared with a second program, with no mismatches</dt><dd>39,156</dd></div>
+        <div data-cell="visitors" hidden><dt>visitors to this site since 29 December 2026</dt><dd data-n="visitors"></dd></div>
+        <div data-cell="calc" hidden><dt>visitors have used a bolt calculator</dt><dd data-n="calc"></dd></div>
+        <div data-cell="pulled" hidden><dt>visitors have moved the sliders on the joint above</dt><dd data-n="pulled"></dd></div>
+      </dl>
+      <div class="votes" data-votes hidden>
+        <div class="votes__head"><h3>How did everyone else guess?</h3><p>One M12 bolt, tightened to 45 Nm. The plates part at 2.3 tonnes, so &ldquo;over two&rdquo; is right.</p></div>
         <dl>
-          <div class="wide counts__main"><dt>Visitors to this site</dt><dd data-n="visitors">0</dd></div>
-          <div><dt>Moved the joint&rsquo;s sliders</dt><dd data-n="pulled">0</dd></div><div><dt>Used a bolt calculator</dt><dd data-n="calc">0</dd></div>
-          <div class="wide"><dt>Counting since</dt><dd>29 December 2026</dd></div>
+          <div data-bar="guess-half"><dt>Half a tonne</dt><dd data-n="guess-half"></dd></div>
+          <div data-bar="guess-one"><dt>One tonne</dt><dd data-n="guess-one"></dd></div>
+          <div class="is-right" data-bar="guess-over"><dt>Over two</dt><dd data-n="guess-over"></dd></div>
         </dl>
-        <details><summary>How this is counted</summary><p>Each browser counts once, without cookies, so one person with a phone and a laptop is two. We see totals only. A free counting service, Abacus, adds them up.</p></details>
       </div>
+      <details class="counts__how"><summary>How visitors are counted</summary><p>Each browser counts once, without cookies, so one person with a phone and a laptop is two. We see totals only. A free counting service, Abacus, adds them up. Each visitor figure appears here once it passes 100.</p></details>
     </div>
   </section>
 
@@ -334,6 +333,6 @@
 <script src="/assets/main.js?v=20" defer></script>
 <script type="module" src="/assets/home.js?v=6"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xlsx"}}]},"eagerness":"moderate"}]}</script>
-<script src="/assets/count.js?v=1" defer></script>
+<script src="/assets/count.js?v=2" defer></script>
 </body>
 </html>

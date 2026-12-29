@@ -261,5 +261,5 @@ const CH=[["Bigger is not enough",stuck],["The ring",round],["One number",number
 $("#bar").innerHTML=CH.map((c,i)=>`<button aria-label="Chapter ${i+1}: ${c[0]}"></button>`).join("");[...$("#bar").children].forEach((b,i)=>b.onclick=()=>play(i));
 let AT=0;async function play(n){RUN++;let r;for(let i=n;i<CH.length;i++){AT=i;untouch();reset();clear();$("#big").className="";$("#tray").style.display="none";[...$("#bar").children].forEach((b,j)=>b.className=j<i?"done":j===i?"now":"");$("#name").textContent=`${i+1} of ${CH.length} · ${CH[i][0]}`;r=await CH[i][1]()}[...$("#bar").children].forEach(b=>b.className="done");finish(r)}
 const HOT=window.claude?.hot,start=d=>{size();play(lim(d?.at??+(location.hash.match(/^#(\d+)$/)||[0,1])[1]-1,0,CH.length-1))};HOT?.snapshot?.(()=>({at:AT}));HOT?.ready?HOT.ready(start):start(HOT?.data);
-</script><script src="/assets/count.js?v=1" defer></script>
+</script><script src="/assets/count.js?v=2" defer></script>
 </body></html>

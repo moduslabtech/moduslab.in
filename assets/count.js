@@ -1,5 +1,5 @@
 // The visitor numbers on the homepage. Each browser counts once per number; no cookies, totals only.
-// Counters live at a free counting service. If it is down, the page simply shows no numbers.
+// Counters live at a free counting service. If it is down, the visitor figures stay hidden.
 (function () {
   var API = 'https://abacus.jasoncameron.dev/', NS = '/tcdbef8ec0fc7/', KEY = 'ml-counted';
   var done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
@@ -39,14 +39,18 @@
   var box = document.querySelector('[data-counts]'), n = {};
   if (!box) return;
   function bump(key) { return function (v) { if (v != null && box && n.visitors != null) { n[key] = v; paint(); } }; }
+  var SHOW_FROM = 100;   // a visitor figure stays hidden until it is really this big
   function paint() {
-    var g = ['guess-half', 'guess-one', 'guess-over'], total = g.reduce(function (s, k) { return s + n[k]; }, 0);
-    Object.keys(n).forEach(function (k) {
-      var el = box.querySelector('[data-n="' + k + '"]'); if (el) el.textContent = n[k].toLocaleString('en-IN');
+    ['visitors', 'calc', 'pulled'].forEach(function (k) {
+      box.querySelector('[data-n="' + k + '"]').textContent = n[k].toLocaleString('en-IN');
+      box.querySelector('[data-cell="' + k + '"]').hidden = n[k] < SHOW_FROM;
     });
-    g.forEach(function (k) { box.querySelector('[data-bar="' + k + '"]').style.setProperty('--w', total ? n[k] / total : 0); });
-    box.querySelector('[data-none]').hidden = total > 0;
-    box.hidden = false;
+    var g = ['guess-half', 'guess-one', 'guess-over'], total = g.reduce(function (s, k) { return s + n[k]; }, 0);
+    box.querySelector('[data-votes]').hidden = total < SHOW_FROM;
+    if (total) g.forEach(function (k) {
+      box.querySelector('[data-n="' + k + '"]').textContent = Math.round(n[k] / total * 100) + '%';
+      box.querySelector('[data-bar="' + k + '"]').style.setProperty('--w', n[k] / total);
+    });
   }
   first.then(function () {
     var keys = ['visitors', 'pulled', 'calc', 'guess-half', 'guess-one', 'guess-over'];
