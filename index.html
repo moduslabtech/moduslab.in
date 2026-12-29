@@ -26,7 +26,8 @@
 
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=nav1">
-<link rel="stylesheet" href="/assets/home.css?v=8">
+<link rel="stylesheet" href="/assets/home.css?v=9">
+<link rel="stylesheet" href="/assets/simple.css?v=9">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('ml-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -59,19 +60,6 @@
   "alternateName": ["ModusLab", "moduslab.in"],
   "url": "https://moduslab.in/",
   "publisher": { "@id": "https://moduslab.in/#org" }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "StackSense in 60 seconds",
-  "description": "Tolerance stack-up analysis in your browser: axial, radial and angular stacks with worst case, RSS, Cpk and Monte Carlo, plus press-fit and bearing-fit tools.",
-  "thumbnailUrl": "https://moduslab.in/assets/img/stacksense-intro-poster.jpg",
-  "contentUrl": "https://moduslab.in/assets/video/stacksense-intro.mp4",
-  "uploadDate": "2026-10-18",
-  "duration": "PT1M1S",
-  "publisher": { "@type": "Organization", "name": "Modus Lab", "url": "https://moduslab.in/" }
 }
 </script>
 </head>
@@ -111,9 +99,6 @@
       <div class="pins" aria-hidden="true">
         <span data-pin="thick" data-say="Height: 20 mm">20 mm</span><span data-pin="width" data-say="Width: 60 mm">60 mm</span><span data-pin="length" data-say="Length: 55 mm">M12 × 55</span><span data-pin="nut">M12 nut</span><span data-pin="pull" class="pin--pull"></span>
       </div>
-      <nav class="rail" aria-label="The five dimensions">
-        <a href="#sizes" data-dim="length">Length</a><a href="#sizes" data-dim="width">Width</a><a href="#sizes" data-dim="thick">Height</a><a href="#load">Load</a><a href="#variation">Variation</a>
-      </nav>
       <form class="dock" aria-label="Controls for the joint" data-step="tighten" onsubmit="return false" inert>
         <p class="dock__state" data-state role="status">Loose</p>
         <div class="dock__row"><label for="r-torque">Torque</label><output data-torque>45 Nm</output><input id="r-torque" type="range" min="20" max="100" step="1" value="45"></div>
@@ -134,14 +119,8 @@
             <div class="guess__opts"><button type="button" data-guess="half a tonne" aria-pressed="false">Half a tonne</button><button type="button" data-guess="one tonne" aria-pressed="false">One tonne</button><button type="button" data-guess="over two tonnes" aria-pressed="false">Over two</button></div>
             <p class="guess__note" data-noted role="status">Take a guess, then scroll to test it.</p>
           </fieldset>
+          <p class="straight"><a class="textlink" href="#tools">Go straight to the tools</a></p>
           <p class="back" data-back hidden><span></span><a href="#variation">Go to it</a></p>
-        </div>
-      </section>
-
-      <section class="act act--sizes" id="sizes" aria-labelledby="h-sizes">
-        <div class="copy">
-          <h2 id="h-sizes">Length, width and height are settled.</h2>
-          <p>A bolt, a nut and two steel plates, every one of them to size. The drawing cannot tell you whether they will stay together.</p>
         </div>
       </section>
 
@@ -164,129 +143,56 @@
       </section>
     </div>
   </div>
-
-  <section class="sheet" aria-labelledby="h-sheet">
-    <div class="wrap sheet__grid">
-      <div class="sheet__copy">
-        <h2 id="h-sheet">Your joint, on one sheet.</h2>
-        <p data-saved>These are our numbers. Move the sliders above and this sheet becomes yours, saved in this browser for next time.</p>
-        <div class="row"><button class="btn" type="button" data-share>Copy a link to this joint</button><a class="btn btn--ghost" href="/bolted-joint-calculator/#try">Check your own joint</a></div>
-        <input class="linkbox" data-link type="text" readonly hidden aria-label="Link to this joint">
-      </div>
-      <div class="tblock">
-        <dl>
-          <div class="wide"><dt>Part</dt><dd>M12 × 55 bolt, class 8.8, two 20 mm steel plates</dd></div>
-          <div><dt>Torque</dt><dd data-s-torque>45 Nm</dd></div><div><dt>Pull</dt><dd data-s-pull>20.0 kN (2.0 tonnes)</dd></div>
-          <div><dt>Squeeze left</dt><dd data-s-squeeze>2.3 kN</dd></div><div><dt>Opens at</dt><dd data-s-opens>2.3 tonnes</dd></div>
-          <div class="wide"><dt>Built 1,000 times</dt><dd data-s-hold>600 hold</dd></div>
-        </dl>
-        <details><summary>How this is worked out</summary><p>Simplified from the VDI 2230 Part 1 approach, with half of the pull entering between the head and the nut. The single joint uses a friction value of 0.12. For the 1,000, friction is picked anywhere from 0.10 to 0.16 and torque within 6% either way. It is an example, not a measurement, and not a design approval. The gap between the plates is drawn larger than life.</p></details>
-      </div>
+  <section class="after" aria-label="Your own joint">
+    <div class="wrap after__row">
+      <p>Your joint has its own sizes and loads.</p>
+      <a class="btn btn--amber" href="/bolted-joint-calculator/#try">Check your own joint</a>
+      <details><summary>How the example is worked out</summary><p>Simplified from the VDI 2230 Part 1 approach, with half of the pull entering between the head and the nut. The single joint uses a friction value of 0.12. For the 1,000, friction is picked anywhere from 0.10 to 0.16 and torque within 6% either way. It is an example, not a measurement, and not a design approval. The gap between the plates is drawn larger than life.</p></details>
     </div>
   </section>
 
-  <section class="tools" id="tools" aria-labelledby="h-tools">
+  <section class="band" id="tools" aria-labelledby="h-tools">
     <span id="products"></span><span id="engineering"></span>
     <div class="wrap">
-      <h2 id="h-tools" class="big">What are you checking?</h2>
-
-      <article class="tool tool--fit" id="stacksense" aria-labelledby="h-fit">
-        <div class="tool__copy">
-          <h3 id="h-fit">Will the parts fit together?</h3>
-          <p>Parts vary in size the way joints vary in clamp force. StackSense takes your dimensions and tolerances, builds the assembly thousands of times, and shows which part to tighten first.</p>
-          <p class="fine">Worst case, RSS and Monte Carlo. GD&amp;T goes in as real tolerances. PDF for the design review.</p>
-          <div class="row"><a class="btn btn--amber" href="/stacksense/">Open StackSense</a><a class="btn btn--ghost" href="#stacksense-film" data-film-open>Watch it in 60 seconds</a></div>
-        </div>
-<figure class="sim" aria-labelledby="fig-b1">
-            <div class="sim__top">
-              <p class="sim__title">Gap after assembly</p>
-              <p class="sim__live"><span class="sim__dot"></span>Simulating</p>
-            </div>
-            <canvas class="sim__canvas" width="640" height="300" data-sim
-                    role="img" aria-label="Monte Carlo simulation: thousands of simulated assemblies fall into a histogram of the gap, between a lower limit of 0.15 mm and an upper limit of 0.75 mm."></canvas>
-            <dl class="sim__stats">
-              <div><dt>Assemblies</dt><dd data-stat="n">0</dd></div>
-              <div><dt>Mean gap</dt><dd data-stat="mean">0.000</dd></div>
-              <div><dt>Std dev</dt><dd data-stat="sd">0.000</dd></div>
-              <div><dt>In spec</dt><dd data-stat="yield">0.0%</dd></div>
-              <div><dt>Cpk</dt><dd data-stat="cpk">0.00</dd></div>
-            </dl>
-            <figcaption id="fig-b1" class="drawing__caption">Monte Carlo stack-up, simulated in your browser. Example parts.</figcaption>
-          </figure>
-      </article>
-
-      <article class="tool tool--hold" id="bolts" aria-labelledby="h-hold">
-        <a class="tool__shot" href="/bolted-joint-calculator/"><img src="/bolted-joint-calculator/calculator.png" width="2480" height="1290" loading="lazy" decoding="async" alt="The Bolted Joint Calculator in Excel, with inputs on the left and results on the right"></a>
-        <div class="tool__copy">
-          <h3 id="h-hold">Will the joint hold?</h3>
-          <p>The Bolted Joint Calculator runs the sums behind the joint you just pulled on, for your sizes and loads. It also checks fatigue, slip, surface pressure and thread stripping, shares a load across up to 12 bolts, and prints a one-page report.</p>
-          <p class="fine">Excel file. ₹499, one payment.</p>
-          <div class="row"><a class="btn btn--amber" href="/bolted-joint-calculator/#try">Try it in your browser</a><a class="btn btn--ghost" href="/bolted-joint-calculator/">See what is in the file</a></div>
-        </div>
-      </article>
-
-      <article class="tool tool--torque" id="torque" aria-labelledby="h-torque">
-        <h3 id="h-torque">What torque do I set?</h3>
-        <form class="quick" onsubmit="return false">
-          <label>Size <select id="qt-size"><option>M12</option></select></label>
-          <label>Class <select id="qt-class"><option value="0">8.8</option><option value="1">10.9</option><option value="2">12.9</option></select></label>
-          <p class="quick__out"><output id="qt-out" for="qt-size qt-class">–</output><span id="qt-force"></span></p>
-        </form>
-        <p>Maximum for a coarse thread and a hex head, at friction 0.12 and 90% of yield. <a class="textlink" href="/bolt-torque-calculator/">Change the friction in the full free calculator</a></p>
-      </article>
-
-      <article class="tool tool--hold" id="gdt" aria-labelledby="h-gdt">
-        <a class="tool__shot" href="/gdt-position-mmc/"><img src="/gdt-position-mmc/play.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The lesson&#x27;s first question: a steel plate with a 10.00 mm hole above a 9.80 mm pin. Will the plate go on?"></a>
-        <div class="tool__copy">
-          <h3 id="h-gdt">Would you ship this plate?</h3>
-          <p>The hole is bigger than the pin, and the plate can still get stuck. Play through it to learn GD&amp;T position, MMC and bonus tolerance, on a drawing that moves as you do.</p>
-          <p class="fine">Free lesson, ten short chapters. No sign-up.</p>
-          <div class="row"><a class="btn btn--amber" href="/gdt-position-mmc/">Play the lesson</a><a class="btn btn--ghost" href="/gdt/">All GD&amp;T symbols on one page</a></div>
-        </div>
-      </article>
-
-<figure class="film" id="stacksense-film" aria-label="StackSense in 60 seconds">
-          <div class="film__frame">
-            <video class="film__video" data-film playsinline preload="none"
-                   poster="/assets/img/stacksense-intro-poster.jpg" width="1920" height="1080">
-              <source src="/assets/video/stacksense-intro.mp4" type="video/mp4">
-              Your browser cannot play this video. <a href="/assets/video/stacksense-intro.mp4">Download it (MP4, 11 MB)</a>.
-            </video>
-            <button class="film__play" type="button" data-film-play aria-label="Play the StackSense intro video, 1 minute, with sound">
-              <span class="film__play-row">
-                <span class="film__play-icon" aria-hidden="true"></span>
-                <span class="film__play-text">Watch StackSense in 60 seconds, with sound</span>
-              </span>
-            </button>
-          </div>
-          
-        </figure>
-    </div>
-  </section>
-
-  <section class="why" id="explained" aria-labelledby="h-why">
-    <div class="wrap">
-      <div class="why__head"><h2 id="h-why" class="big">Why was it built like that?</h2><p>Short videos that take real machines apart, each with a written page, drawings and sources.</p></div>
-      <ul class="why__list">
-        <li><a href="/explained/bullet-train-tunnel/"><img src="/assets/img/explained/bullet-train-tunnel.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><span><span class="t">How India&#x27;s Bullet Train Tunnels Under the Sea in Mumbai</span><span class="m">India&#x27;s first undersea rail tunnel: 21 km under Mumbai, about 7 km beneath Thane Creek. We draw the 13.6 m boring machine, the slurry that holds back the sea, and how far it has really got.</span></span></a></li>
-        <li><a href="/explained/iphone-duo/"><img src="/assets/img/explained/iphone-duo.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><span><span class="t">Why Apple Can&#x27;t Make Enough iPhone Duos</span><span class="m">9 min 07 s</span></span></a></li>
-        <li><a href="/explained/ai-bubble/"><img src="/assets/img/explained/ai-bubble.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><span><span class="t">If the AI Bubble Pops, This Is What Survives</span><span class="m">9 min 36 s</span></span></a></li>
-        <li><a href="/explained/tesla-roadster-2028/"><img src="/assets/img/explained/tesla-roadster-2028.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><span><span class="t">Tesla's New Roadster Can Fly?! The Engineering Explained</span><span class="m">7 min 56 s</span></span></a></li>
+      <h2 id="h-tools">Tools</h2>
+      <ul class="list">
+        <li id="bolts"><h3>Bolted Joint Calculator</h3><p>Will the joint hold? Torque, fatigue, slip, surface pressure and thread stripping, in Excel.</p><span class="price">₹499 once</span><a class="btn btn--amber" href="/bolted-joint-calculator/#try">Try it free</a></li>
+        <li id="stacksense"><h3>StackSense</h3><p>Will the parts fit together? Tolerance stack-ups in your browser. <a class="textlink" href="/stacksense-intro/">See how it works</a></p><span class="price">Free to start</span><a class="btn btn--ghost" href="/stacksense/">Open<span class="vh"> StackSense</span></a></li>
+        <li id="torque"><h3>Bolt torque calculator</h3><p>What torque do I set? M3 to M36, at your own friction values.</p><span class="price">Free</span><a class="btn btn--ghost" href="/bolt-torque-calculator/">Open<span class="vh"> the bolt torque calculator</span></a></li>
+        <li id="gdt"><h3>GD&amp;T position lesson</h3><p>Would you ship this plate? Ten short chapters you play through. <a class="textlink" href="/gdt/">All the symbols on one page</a></p><span class="price">Free</span><a class="btn btn--ghost" href="/gdt-position-mmc/">Play<span class="vh"> the GD&amp;T lesson</span></a></li>
       </ul>
-      <div class="row"><a class="btn" href="https://www.youtube.com/@moduslab3d?sub_confirmation=1">Subscribe on YouTube</a><a class="btn btn--ghost" href="/explained/">All explainers</a></div>
     </div>
   </section>
 
-  <section class="counts" aria-labelledby="h-counts" data-counts>
+  <section class="band" id="explained" aria-labelledby="h-why">
     <div class="wrap">
-      <h2 id="h-counts">Modus Lab in numbers</h2>
-      <dl class="nums">
-        <div><dt>views of our short engineering videos on Instagram, YouTube and Facebook, by 29 December 2026</dt><dd>31,000+</dd></div>
-        <div><dt>results from the bolted joint trial compared with a second program, with no mismatches</dt><dd>39,156</dd></div>
-        <div data-cell="visitors" hidden><dt>visitors to this site since 29 December 2026</dt><dd data-n="visitors"></dd></div>
-        <div data-cell="calc" hidden><dt>visitors have used a bolt calculator</dt><dd data-n="calc"></dd></div>
-        <div data-cell="pulled" hidden><dt>visitors have moved the sliders on the joint above</dt><dd data-n="pulled"></dd></div>
-      </dl>
+      <div class="band__head"><h2 id="h-why">Why it&rsquo;s built that way</h2><a class="textlink" href="/explained/">See all six</a></div>
+      <ul class="shorts">
+        <li><a href="/explained/#bolts-loosen"><img src="/assets/img/why/bolts-loosen.jpg" width="540" height="960" loading="lazy" decoding="async" alt=""><span>Why do bolts loosen?</span></a></li>
+        <li><a href="/explained/#tower-crane-climbs"><img src="/assets/img/why/tower-crane-climbs.jpg" width="540" height="960" loading="lazy" decoding="async" alt=""><span>Who lifts the crane?</span></a></li>
+        <li><a href="/explained/#crane-comes-down"><img src="/assets/img/why/crane-comes-down.jpg" width="540" height="960" loading="lazy" decoding="async" alt=""><span>How does it get down?</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band close" id="about" aria-labelledby="h-about" data-counts>
+    <div class="wrap">
+      <div class="close__grid">
+        <div>
+          <h2 id="h-about">Modus Lab</h2>
+          <p>An independent engineering studio in Pune, started by a mechanical R&amp;D engineer. We write the requirement down, test against it, and keep a record of every change.</p>
+          <p id="contact">What do you still work out by hand? Tell us, and the next tool could start there.</p>
+          <a class="mail" href="mailto:support@moduslab.in?subject=A%20tool%20I%20need">support@moduslab.in</a>
+          <p class="fine">Registered MSME (Udyam), Maharashtra.</p>
+        </div>
+        <dl class="nums">
+          <div><dt>views of our short videos on Instagram, YouTube and Facebook, by 29 December 2026</dt><dd>31,000+</dd></div>
+          <div><dt>bolted joint trial results compared with a second program, with no mismatches</dt><dd>39,156</dd></div>
+          <div data-cell="visitors" hidden><dt>visitors to this site since 29 December 2026</dt><dd data-n="visitors"></dd></div>
+          <div data-cell="calc" hidden><dt>visitors have used a bolt calculator</dt><dd data-n="calc"></dd></div>
+          <div data-cell="pulled" hidden><dt>visitors have moved the sliders on the joint above</dt><dd data-n="pulled"></dd></div>
+        </dl>
+      </div>
       <div class="votes" data-votes hidden>
         <div class="votes__head"><h3>How did everyone else guess?</h3><p>One M12 bolt, tightened to 45 Nm. The plates part at 2.3 tonnes, so &ldquo;over two&rdquo; is right.</p></div>
         <dl>
@@ -298,40 +204,20 @@
       <details class="counts__how"><summary>How visitors are counted</summary><p>Each browser counts once, without cookies, so one person with a phone and a laptop is two. We see totals only. A free counting service, Abacus, adds them up. Each visitor figure appears here once it passes 100.</p></details>
     </div>
   </section>
-
-  <section class="who" id="about" aria-labelledby="h-about">
-    <div class="wrap who__grid">
-      <h2 id="h-about"><span lang="la">Modus</span>: a way of doing something.</h2>
-      <div><p>Modus Lab is an independent studio in Pune, started by a mechanical R&amp;D engineer. The habits come from the shop floor: write the requirement down, test against it, and keep a record of every change.</p><p class="fine">Registered MSME (Udyam), Maharashtra.</p></div>
-    </div>
-  </section>
-
-  <section class="ask" id="contact" aria-labelledby="h-ask">
-    <div class="wrap">
-      <h2 id="h-ask">What do you still work out by hand?</h2>
-      <p>Tell us. The next tool could start there. The engineer who builds them reads the mail.</p>
-      <a class="ask__mail" href="mailto:support@moduslab.in?subject=A%20tool%20I%20need">support@moduslab.in</a>
-    </div>
-  </section>
 </main>
-
 <footer class="footer">
   <div class="wrap footer__row">
     <p>© <span data-year>2026</span> Modus Lab · Pune, India</p>
     <ul class="footer__links">
+      <li><a href="/bolted-joint-calculator/">Bolted Joint Calculator</a></li>
       <li><a href="/stacksense/">StackSense</a></li>
-      <li><a href="/bolted-joint-calculator/">Full joint check (Excel)</a></li>
-      <li><a href="/bolt-torque-calculator/">Bolt torque (free)</a></li>
-      <li><a href="/apps/">Health apps</a></li>
-      <li><a href="/medistock/privacy-policy.html">MediStock privacy policy</a></li>
-      <li><a href="/medistock/delete-account.html">Delete a MediStock account</a></li>
-      <li><a href="/familymeds/privacy-policy.html">FamilyMeds privacy policy</a></li>
-      <li><a href="/familymeds/delete-account.html">Delete a FamilyMeds account</a></li>
+      <li><a href="/gdt/">GD&amp;T symbols</a></li>
+      <li><a href="https://www.youtube.com/@moduslab3d">YouTube</a></li>
     </ul>
   </div>
 </footer>
 <script src="/assets/main.js?v=20" defer></script>
-<script type="module" src="/assets/home.js?v=6"></script>
+<script type="module" src="/assets/home.js?v=9"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xlsx"}}]},"eagerness":"moderate"}]}</script>
 <script src="/assets/count.js?v=2" defer></script>
 </body>

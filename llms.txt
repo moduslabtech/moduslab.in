@@ -1,11 +1,9 @@
 # Modus Lab
 
-> Modus Lab is an Udyam-registered (MSME) engineering studio in Pune, India, run by a mechanical R&D engineer. It makes calculators and explainers for mechanical engineers, and two Android health apps. Contact: support@moduslab.in
+> Modus Lab is an Udyam-registered (MSME) engineering studio in Pune, India, run by a mechanical R&D engineer. It makes calculators and explainers for mechanical engineers. Contact: support@moduslab.in
 
 ## Products
 
-- [MediStock Clinic](https://moduslab.in/apps/#medistock): Android app that runs a small Indian clinic's in-house pharmacy from one phone: batch and expiry stock tracking, GST bills (CGST/SGST) with prescriptions and dosage (e.g. 1-0-1 for 5 days), patient records, Smart Order suggestions sent to suppliers on WhatsApp, and offline billing. Status: beta, Google Play launch soon. Plans: Free (up to 50 medicines and 100 bills a month) and Pro (unlimited, Smart Order, exports, daily email, staff logins) with a 30-day free trial.
-- [FamilyMeds](https://moduslab.in/apps/#familymeds): Android app for families managing medicines at home: full-screen dose alarms that ring like a call even offline, missed-dose alerts to other family members, stock countdown and reorder reminders. Languages: English, Hindi, Tamil, Telugu, Kannada, Marathi. Free, supported by non-personalised banner ads (never on alarms or alerts). Status: in development.
 - [StackSense](https://moduslab.in/stacksense/): web app for tolerance stack-up analysis: axial, radial and angular stacks, worst-case and RSS results, Monte Carlo simulation, GD&T callouts as tolerance inputs, contribution-to-variance ranking and PDF reports for design reviews. For mechanical, design and quality engineers. Status: live.
 - [Bolt torque calculator](https://moduslab.in/bolt-torque-calculator/): free web page. Maximum tightening torque and preload for metric coarse bolts M3 to M36, class 8.8, 10.9 and 12.9, in Nm and ft-lb, at the user's own friction values. No sign-up.
 - [Bolted Joint Calculator](https://moduslab.in/bolted-joint-calculator/): Excel file, ₹499. Checks torque and preload, yield, fatigue, slip, surface pressure and thread stripping for M3 to M36 coarse threads and 10 fine threads, and finds the smallest size that passes. Also shares a load across a bolt group of up to 12 bolts, and prints a one-page report. Simplified from the VDI 2230 Part 1 approach; not certified.
@@ -14,7 +12,7 @@
 
 ## Explained (YouTube)
 
-Modus Lab also makes explainer videos on YouTube (https://www.youtube.com/@moduslab3d), tagline "Curious things, explained". The four on this site have a written page each, with chapters, key facts, sources and a full transcript.
+Modus Lab also makes short 3D engineering films (https://www.youtube.com/@moduslab3d). The Explained page answers six questions with a one-minute film and a short read each. Four longer reads have chapters, key facts, sources and a transcript.
 
 - [Explained index](https://moduslab.in/explained/)
 - [Tesla's New Roadster Can Fly?! The Engineering Explained](https://moduslab.in/explained/tesla-roadster-2028/): the 2028 Tesla Roadster's four versions, rear-wheel-drive powertrain, fan downforce system, SpaceX cold-gas thrusters, the reveal stunts and a reality check. 7:56, 20 Oct 2026.
@@ -22,20 +20,9 @@ Modus Lab also makes explainer videos on YouTube (https://www.youtube.com/@modus
 - [Why Apple Can't Make Enough iPhone Duos](https://moduslab.in/explained/iphone-duo/): the iPhone Duo's 100-part hinge, ultra-thin folding glass, tolerance stack-up and how per-part yield compounds, with the unconfirmed ~60% yield report labelled as such. 9:07, premieres 22 Oct 2026.
 - [How India's Bullet Train Tunnels Under the Sea in Mumbai](https://moduslab.in/explained/bullet-train-tunnel/): the Mumbai–Ahmedabad bullet train's 21 km tunnel from BKC to Shilphata, about 7 km under Thane Creek; the 13.6 m Mixshield tunnel boring machines, slurry face support and concrete rings, with what's unconfirmed (how much is under open water, the pace, the revised cost) labelled as such. 7:40, premieres 23 Oct 2026.
 
-## How MediStock and FamilyMeds connect
-
-A prescription billed in MediStock Clinic carries a QR code (or six-character code). The patient scans it in FamilyMeds and the medicines become dose alarms at home, with no retyping.
-
 ## Policies
 
 - [MediStock privacy policy](https://moduslab.in/medistock/privacy-policy.html)
 - [Delete a MediStock account](https://moduslab.in/medistock/delete-account.html)
 - [FamilyMeds privacy policy](https://moduslab.in/familymeds/privacy-policy.html)
 - [Delete a FamilyMeds account](https://moduslab.in/familymeds/delete-account.html)
-
-## Facts
-
-- Health data is stored in India (Mumbai region).
-- Apps work offline and sync when the connection returns.
-- Users can export their records and delete their account from inside the apps.
-- Support email reaches the engineer who built the app.
