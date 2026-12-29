@@ -158,6 +158,15 @@ html { scroll-behavior: auto; }
 .ask__mail { font-weight: 750; font-size: clamp(1.25rem, 1rem + 1.6vw, 2rem); text-underline-offset: 6px; text-decoration-thickness: 2px; overflow-wrap: anywhere; } .ask__mail:hover { text-decoration-thickness: 4px; }
 .ask :focus-visible { outline-color: var(--on-amber); }
 
+/* ---------- Visitor numbers ---------- */
+.counts { border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 84px); }
+.counts h2 { font-weight: 800; font-variation-settings: "wdth" 108; font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3rem); line-height: 1.06; letter-spacing: -.022em; }
+.counts h2 + p { margin-top: 18px; color: var(--ink-2); max-width: 32rem; }
+.votes { margin: 26px 0 0; display: grid; gap: 14px; } .counts .votes + .fine { margin-top: 14px; }
+.votes div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; } .votes dt { font-weight: 650; } .votes dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.votes div::after { content: ""; grid-column: 1 / -1; height: 10px; border-radius: 2px; background: linear-gradient(to right, var(--bar, var(--ink-2)) calc(var(--w, 0) * 100%), var(--line) 0); } .votes .is-right { --bar: var(--amber); }
+.tblock .counts__main dd { font-size: clamp(2.5rem, 1.4rem + 3vw, 4rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+
 /* ---------- Phone: words on top, joint in the middle, controls under the thumb ---------- */
 @media (max-width: 899px) {
   .story { margin-top: calc(-69px - env(safe-area-inset-top, 0px)); }
